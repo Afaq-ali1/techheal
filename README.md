@@ -32,13 +32,8 @@ Accessible color contrast (blue on dark navy, white text)
 
 Use a component-based structure so I can easily edit products, services, and pricing later.
 
-This project was built with [Lovable](https://lovable.dev).
 
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/317a264d-f9c3-4549-b7cc-c40ce3623a7e).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
+- **Ship faster**: describe what you want to build and handles the code.
 - **Stay in sync**: every change made in Lovable is committed straight to this repository.
 - **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
 
