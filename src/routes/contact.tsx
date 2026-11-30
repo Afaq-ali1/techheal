@@ -13,6 +13,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { site } from "@/data/site";
+import { sendContactMessage } from "@/lib/send-contact-message";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -40,8 +41,10 @@ function ContactPage() {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [website, setWebsite] = useState("");
 
-  const submit = (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (
       name.trim().length < 2 ||
@@ -54,7 +57,24 @@ function ContactPage() {
       return;
     }
     setError("");
-    setSent(true);
+    setSending(true);
+    try {
+      const result = await sendContactMessage({
+        data: { name, email, message, website },
+      });
+      if (!result.ok) {
+        setError(
+          result.error ??
+            "We couldn't send your message right now. Please try again.",
+        );
+        return;
+      }
+      setSent(true);
+    } catch {
+      setError("We couldn't send your message right now. Please try again.");
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -174,13 +194,28 @@ function ContactPage() {
                     onChange={(e) => setMessage(e.target.value)}
                   />
                 </div>
+                <div className="absolute -left-[10000px]" aria-hidden="true">
+                  <Label htmlFor="c-website">Leave blank</Label>
+                  <Input
+                    id="c-website"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={website}
+                    onChange={(e) => setWebsite(e.target.value)}
+                  />
+                </div>
                 {error && (
                   <p role="alert" className="text-sm text-destructive">
                     {error}
                   </p>
                 )}
-                <Button type="submit" variant="hero" size="lg">
-                  Send message
+                <Button
+                  type="submit"
+                  variant="hero"
+                  size="lg"
+                  disabled={sending}
+                >
+                  {sending ? "Sending…" : "Send message"}
                 </Button>
               </form>
             )}
